@@ -149,7 +149,7 @@ function App:rebuildSequence()
 	self.sequence = generator.build(guivars.max)
 	print('generated sequence of size '..#self.sequence)
 
-	self.vtxCPUBuf = vector'vec2f_t'	-- don't gc
+	self.vtxCPUBuf = vector'vec2f'	-- don't gc
 
 	for _,n in ipairs(self.sequence) do
 		local x, y = generator.map(n)
@@ -182,7 +182,7 @@ void main() {
 		},
 		vertexes = {
 			data = self.vtxCPUBuf.v,
-			size = ffi.sizeof'vec2f_t' * #self.vtxCPUBuf,
+			size = ffi.sizeof'vec2f' * #self.vtxCPUBuf,
 			count = #self.vtxCPUBuf,
 			dim = 2,
 		},
