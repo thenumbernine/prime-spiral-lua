@@ -3,7 +3,7 @@ local table = require 'ext.table'
 local path = require 'ext.path'
 local ffi = require 'ffi'
 local gl = require 'gl'
-local vector = require 'ffi.cpp.vector-lua'
+local vector = require 'stl.vector-lua'
 local vec2f = require 'vec-ffi.vec2f'
 
 local App = require 'imgui.appwithorbit'()

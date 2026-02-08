@@ -1,6 +1,6 @@
 #!/usr/bin/env rua
 local gl = require 'gl'
-local vector = require 'ffi.cpp.vector-lua'
+local vector = require 'stl.vector-lua'
 local vec2f = require 'vec-ffi.vec2f'
 
 local App = require 'imgui.appwithorbit'()
