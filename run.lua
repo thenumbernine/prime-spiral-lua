@@ -75,7 +75,7 @@ local generators = table{
 					seq[#seq+1] = u
 				end
 				u = u + 1
-			until #seq >= max	
+			until #seq >= max
 			return seq
 		end,
 		map = ulam_map,
@@ -91,7 +91,7 @@ local generators = table{
 				for j=0,7 do
 					local k = j + 8 * (i - 1)	-- k = 0-based bit index in string
 					if k >= max then break end
-					local b = bit.band(1, bit.rshift(byte, j))
+					local b = 1 & (byte >> j)
 					if b == 1 then
 						seq:insert(k)
 						if #seq >= max then break end
@@ -114,7 +114,7 @@ local generator = ... and generators[...] or generators.pi_in_binary
 
 
 function App:initGL(...)
-	-- on Windows if require 'imgui' is called before require 'imguiapp' then this line dies: 
+	-- on Windows if require 'imgui' is called before require 'imguiapp' then this line dies:
 	App.super.initGL(self, ...)
 
 	self.view.ortho = true
@@ -132,7 +132,7 @@ local guivars = {
 
 function App:update()
 	--gl.glClearColor(1,1,1,1)
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 	gl.glBlendFunc(gl.GL_SRC_ALPHA, gl.GL_ONE_MINUS_SRC_ALPHA)	-- black background
 	--gl.glBlendFunc(gl.GL_DST_COLOR, gl.GL_ZERO)	-- white background
@@ -153,7 +153,7 @@ function App:rebuildSequence()
 
 	for _,n in ipairs(self.sequence) do
 		local x, y = generator.map(n)
-		--local narms = 3.999 
+		--local narms = 3.999
 		--local narms = math.pi * math.sqrt(58)
 		--local x, y = generator.map(n*2*math.pi/narms)
 		self.vtxCPUBuf:emplace_back()[0]:set(x, y)
